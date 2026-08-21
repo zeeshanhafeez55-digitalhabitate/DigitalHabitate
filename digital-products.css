@@ -1,0 +1,350 @@
+
+/* =========================================================
+   DigitalHabitate — Professional Digital Product Graphics
+   Save as: digital-products.css
+   ========================================================= */
+
+:root{
+  --dh-ink:#232323;
+  --dh-muted:#77736c;
+  --dh-paper:#faf9f6;
+  --dh-violet:#5b4b8a;
+  --dh-violet-deep:#3f3363;
+  --dh-mint:#4e8a78;
+  --dh-lilac:#eee9f7;
+  --dh-line:#e4e1da;
+}
+
+/* ---------- Product graphic base ---------- */
+
+.product-graphic{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:210px;
+  overflow:hidden;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(255,255,255,.95),transparent 28%),
+    linear-gradient(135deg,#eee9f7 0%,#faf9f6 52%,#eaf3ef 100%);
+}
+
+.product-graphic::before{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  right:-65px;
+  top:-75px;
+  background:rgba(91,75,138,.12);
+  filter:blur(2px);
+}
+
+.product-graphic::after{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  left:-70px;
+  bottom:-70px;
+  background:rgba(78,138,120,.13);
+}
+
+/* ---------- Main document ---------- */
+
+.graphic-document{
+  position:relative;
+  z-index:3;
+  width:55%;
+  min-width:150px;
+  max-width:245px;
+  aspect-ratio:3/4;
+  border:1px solid rgba(63,51,99,.14);
+  border-radius:12px;
+  background:rgba(255,255,255,.94);
+  box-shadow:
+    0 22px 45px rgba(35,35,35,.18),
+    0 5px 12px rgba(35,35,35,.08);
+  padding:18px;
+  transform:rotate(-4deg);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+
+.card:hover .graphic-document{
+  transform:rotate(0deg) translateY(-5px);
+  box-shadow:
+    0 28px 55px rgba(35,35,35,.22),
+    0 7px 16px rgba(35,35,35,.1);
+}
+
+.graphic-document::before{
+  content:"";
+  position:absolute;
+  width:42px;
+  height:42px;
+  right:-20px;
+  top:-20px;
+  border-radius:50%;
+  background:var(--dh-violet);
+  opacity:.12;
+}
+
+/* ---------- Document content ---------- */
+
+.graphic-kicker{
+  display:block;
+  font:700 8px/1.2 Manrope,sans-serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--dh-violet);
+  margin-bottom:8px;
+}
+
+.graphic-title{
+  font:600 22px/1.02 Fraunces,serif;
+  color:var(--dh-violet-deep);
+  margin-bottom:14px;
+}
+
+.graphic-lines{
+  display:grid;
+  gap:7px;
+}
+
+.graphic-lines span{
+  display:block;
+  height:5px;
+  border-radius:10px;
+  background:#e9e6e0;
+}
+
+.graphic-lines span:nth-child(1){width:92%;}
+.graphic-lines span:nth-child(2){width:76%;}
+.graphic-lines span:nth-child(3){width:86%;}
+.graphic-lines span:nth-child(4){width:60%;}
+
+/* ---------- Floating mini cards ---------- */
+
+.graphic-float{
+  position:absolute;
+  z-index:5;
+  width:88px;
+  min-height:62px;
+  border:1px solid rgba(63,51,99,.12);
+  border-radius:11px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 14px 30px rgba(35,35,35,.14);
+  padding:10px;
+  backdrop-filter:blur(8px);
+}
+
+.graphic-float.one{
+  right:9%;
+  top:18%;
+  transform:rotate(8deg);
+}
+
+.graphic-float.two{
+  left:8%;
+  bottom:15%;
+  transform:rotate(-8deg);
+}
+
+.graphic-float .mini-icon{
+  width:25px;
+  height:25px;
+  border-radius:7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--dh-lilac);
+  color:var(--dh-violet-deep);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.graphic-float p{
+  margin:0;
+  font:700 8px/1.25 Manrope,sans-serif;
+  color:var(--dh-ink);
+}
+
+/* ---------- Price / badge ---------- */
+
+.graphic-badge{
+  position:absolute;
+  z-index:7;
+  top:14px;
+  left:14px;
+  padding:6px 10px;
+  border-radius:20px;
+  background:var(--dh-violet-deep);
+  color:white;
+  font:800 9px Manrope,sans-serif;
+  letter-spacing:.04em;
+  box-shadow:0 8px 18px rgba(63,51,99,.2);
+}
+
+.graphic-price{
+  position:absolute;
+  z-index:7;
+  right:14px;
+  bottom:14px;
+  padding:7px 11px;
+  border-radius:9px;
+  background:#fff;
+  color:var(--dh-violet-deep);
+  font:800 11px Manrope,sans-serif;
+  box-shadow:0 8px 20px rgba(35,35,35,.13);
+}
+
+/* ---------- Category variations ---------- */
+
+.product-graphic.ai{
+  background:
+    radial-gradient(circle at 20% 20%,#fff,transparent 25%),
+    linear-gradient(135deg,#e9e2f7,#f8f6fb 55%,#e8f2ee);
+}
+
+.product-graphic.notion{
+  background:
+    radial-gradient(circle at 80% 20%,#fff,transparent 25%),
+    linear-gradient(135deg,#f4f0e9,#faf9f6 55%,#e8f2ee);
+}
+
+.product-graphic.planner{
+  background:
+    radial-gradient(circle at 20% 80%,#fff,transparent 25%),
+    linear-gradient(135deg,#eaf3ef,#faf9f6 55%,#eee9f7);
+}
+
+.product-graphic.business{
+  background:
+    radial-gradient(circle at 75% 75%,#fff,transparent 25%),
+    linear-gradient(135deg,#eee9f7,#faf9f6 55%,#eaf3ef);
+}
+
+.product-graphic.social{
+  background:
+    radial-gradient(circle at 25% 25%,#fff,transparent 25%),
+    linear-gradient(135deg,#f1eafa,#faf9f6 55%,#f0f4ed);
+}
+
+/* ---------- Decorative grid ---------- */
+
+.graphic-grid{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(63,51,99,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(63,51,99,.12) 1px,transparent 1px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);
+}
+
+/* ---------- Icon tiles ---------- */
+
+.graphic-icons{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  pointer-events:none;
+}
+
+.graphic-icon{
+  position:absolute;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(63,51,99,.1);
+  box-shadow:0 10px 22px rgba(35,35,35,.11);
+  color:var(--dh-violet-deep);
+  font-size:17px;
+}
+
+.graphic-icon:nth-child(1){left:12%;top:12%;transform:rotate(-8deg);}
+.graphic-icon:nth-child(2){right:12%;bottom:18%;transform:rotate(9deg);}
+.graphic-icon:nth-child(3){right:22%;top:8%;transform:rotate(-5deg);}
+
+/* ---------- Product image fallback wrapper ---------- */
+
+.card-img.professional-graphic{
+  background:transparent;
+  min-height:210px;
+}
+
+.card-img.professional-graphic > img{
+  position:relative;
+  z-index:8;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ---------- Premium card polish ---------- */
+
+.card{
+  position:relative;
+  overflow:hidden;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    border-color .28s ease;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(91,75,138,.24);
+  box-shadow:
+    0 25px 55px -22px rgba(35,35,35,.32),
+    0 8px 20px -12px rgba(91,75,138,.18);
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:600px){
+  .product-graphic{
+    min-height:190px;
+  }
+
+  .graphic-document{
+    width:54%;
+    padding:14px;
+  }
+
+  .graphic-title{
+    font-size:18px;
+  }
+
+  .graphic-float{
+    width:76px;
+    min-height:55px;
+    padding:8px;
+  }
+
+  .graphic-icon{
+    width:32px;
+    height:32px;
+    font-size:14px;
+  }
+}
